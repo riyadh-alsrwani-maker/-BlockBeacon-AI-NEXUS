@@ -337,3 +337,296 @@ footer {
     Prototype Edition
 
 </footer>
+<script>
+"use strict";
+
+/* =====================================
+   BLOCKBEACON AI - NEXUS CENTRAL CORE
+   VERSION 1.1
+===================================== */
+
+class NexusCore {
+
+    constructor() {
+
+        this.name = "BLOCKBEACON AI NEXUS";
+
+        this.version = "1.1.0";
+
+        this.status = "INITIALIZING";
+
+        this.logs = [];
+
+        this.api = {
+            bitcoin: "https://blockstream.info/api"
+        };
+
+        this.modules = {
+
+            blockchainAnalyst: true,
+
+            securityEngine: true,
+
+            walletRecovery: false,
+
+            aiOrchestrator: false
+
+        };
+
+    }
+
+    /* SYSTEM LOGGER */
+
+    log(message, type = "INFO") {
+
+        const entry = {
+
+            timestamp: new Date().toISOString(),
+
+            type: type,
+
+            message: message
+
+        };
+
+        this.logs.push(entry);
+
+        if (this.logs.length > 100) {
+
+            this.logs.shift();
+
+        }
+
+        return entry;
+
+    }
+
+    /* SYSTEM INITIALIZATION */
+
+    initialize() {
+
+        this.status = "RUNNING";
+
+        this.log("NEXUS CORE INITIALIZED");
+
+        return this.getStatus();
+
+    }
+
+    /* SYSTEM STATUS */
+
+    getStatus() {
+
+        return {
+
+            platform: this.name,
+
+            version: this.version,
+
+            status: this.status,
+
+            modules: this.modules,
+
+            activeModules:
+
+                Object.values(this.modules)
+                    .filter(Boolean).length,
+
+            totalModules:
+
+                Object.keys(this.modules).length
+
+        };
+
+    }
+
+    /* NETWORK VALIDATION */
+
+    validateNetwork(network) {
+
+        const supported = [
+
+            "bitcoin",
+
+            "ethereum",
+
+            "bnb",
+
+            "polygon"
+
+        ];
+
+        if (!supported.includes(network)) {
+
+            throw new Error(
+                "الشبكة غير مدعومة."
+            );
+
+        }
+
+        if (network !== "bitcoin") {
+
+            throw new Error(
+                "هذه الشبكة قيد الربط حالياً."
+            );
+
+        }
+
+        return true;
+
+    }
+
+    /* ADDRESS VALIDATION */
+
+    validateAddress(address, network) {
+
+        if (
+            typeof address !== "string" ||
+            !address.trim()
+        ) {
+
+            throw new Error(
+                "يرجى إدخال عنوان المحفظة."
+            );
+
+        }
+
+        const cleanAddress = address.trim();
+
+        if (network === "bitcoin") {
+
+            const validBitcoinAddress =
+                /^(1[a-km-zA-HJ-NP-Z1-9]{25,34}|3[a-km-zA-HJ-NP-Z1-9]{25,34}|bc1[a-zA-HJ-NP-Z0-9]{11,71})$/.test(cleanAddress);
+
+            if (!validBitcoinAddress) {
+
+                throw new Error(
+                    "صيغة عنوان Bitcoin غير صحيحة."
+                );
+
+            }
+
+        }
+
+        return cleanAddress;
+
+    }
+
+    /* HTTP REQUEST */
+
+    async fetchJSON(url) {
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(
+            () => controller.abort(),
+            15000
+        );
+
+        try {
+
+            const response = await fetch(url, {
+
+                method: "GET",
+
+                headers: {
+
+                    "Accept": "application/json"
+
+                },
+
+                signal: controller.signal
+
+            });
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "فشل الاتصال بمصدر البيانات: HTTP " +
+                    response.status
+                );
+
+            }
+
+            return await response.json();
+
+        } catch (error) {
+
+            if (error.name === "AbortError") {
+
+                throw new Error(
+                    "انتهت مهلة الاتصال."
+                );
+
+            }
+
+            throw error;
+
+        } finally {
+
+            clearTimeout(timeout);
+
+        }
+
+    }
+
+    /* BITCOIN ANALYSIS */
+
+    async analyzeAddress(address, network) {
+
+        this.validateNetwork(network);
+
+        const cleanAddress =
+            this.validateAddress(address, network);
+
+        this.log(
+            "BITCOIN ANALYSIS REQUESTED"
+        );
+
+        const api = this.api.bitcoin;
+
+        const encodedAddress =
+            encodeURIComponent(cleanAddress);
+
+        const data = await this.fetchJSON(
+
+            api + "/address/" + encodedAddress
+
+        );
+
+        const confirmed =
+            data.chain_stats || {};
+
+        const pending =
+            data.mempool_stats || {};
+
+        const confirmedBalance =
+
+            Number(confirmed.funded_txo_sum || 0) -
+
+            Number(confirmed.spent_txo_sum || 0);
+
+        const pendingBalance =
+
+            Number(pending.funded_txo_sum || 0) -
+
+            Number(pending.spent_txo_sum || 0);
+
+        const transactions = await this.fetchJSON(
+
+            api +
+            "/address/" +
+            encodedAddress +
+            "/txs"
+
+        );
+
+        const result = {
+
+            success: true,
+
+            network: "Bitcoin",
+
+            address: cleanAddress,
+
+            confirmedBalance
