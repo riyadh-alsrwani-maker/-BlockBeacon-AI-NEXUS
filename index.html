@@ -630,3 +630,183 @@ class NexusCore {
             address: cleanAddress,
 
             confirmedBalance
+<script>
+"use strict";
+
+/* =====================================
+   BLOCKBEACON AI - NEXUS INTERFACE
+   INTERFACE VERSION 1.1
+===================================== */
+
+// اختبار العقل المركزي
+function testNexus() {
+    const statusElement = document.getElementById("systemStatus");
+
+    if (!window.NEXUS) {
+        statusElement.textContent = "NEXUS CORE OFFLINE";
+        return;
+    }
+
+    const status = NEXUS.getStatus();
+
+    statusElement.textContent =
+        status.platform + " | " +
+        status.version + " | " +
+        status.status;
+}
+
+// فحص الأمان
+function runSecurityCheck() {
+    const resultElement =
+        document.getElementById("securityResult");
+
+    const result = NEXUS.securityCheck();
+
+    resultElement.textContent =
+        "SECURITY STATUS: " + result.status +
+        "\nPrivate Keys Collected: NO" +
+        "\nRecovery Phrases Collected: NO" +
+        "\nPublic Address Analysis: ENABLED";
+}
+
+// تحليل عنوان المحفظة
+async function analyzeAddress() {
+
+    const address =
+        document.getElementById("walletAddress").value.trim();
+
+    const network =
+        document.getElementById("network").value;
+
+    const button =
+        document.getElementById("analyzeButton");
+
+    const output =
+        document.getElementById("analysisResult");
+
+    if (!address) {
+        output.textContent = "يرجى إدخال عنوان المحفظة.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "جاري التحليل...";
+
+    output.textContent =
+        "NEXUS جاري الاتصال بمصدر بيانات البلوك تشين...";
+
+    try {
+
+        const result =
+            await NEXUS.analyzeAddress(address, network);
+
+        output.textContent =
+            "ANALYSIS COMPLETED\n\n" +
+            "Network: " + result.network + "\n" +
+            "Address: " + result.address + "\n\n" +
+            "Confirmed Balance: " +
+            result.confirmedBalance + " BTC\n" +
+            "Unconfirmed Balance: " +
+            result.unconfirmedBalance + " BTC\n" +
+            "Total Balance: " +
+            result.totalBalance + " BTC\n" +
+            "Transaction Count: " +
+            result.transactionCount + "\n\n" +
+            "Data Source: " + result.source + "\n" +
+            "Analysis Time: " + result.timestamp;
+
+        if (result.recentTransactions.length > 0) {
+
+            output.textContent +=
+                "\n\nLATEST TRANSACTIONS:\n";
+
+            result.recentTransactions.forEach(
+                (transaction, index) => {
+
+                    output.textContent +=
+                        "\nTransaction " + (index + 1) +
+                        ": " + transaction.txid;
+                }
+            );
+        }
+
+    } catch (error) {
+
+        output.textContent =
+            "ANALYSIS ERROR:\n" + error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Analyze Wallet";
+    }
+}
+
+// الانتقال إلى محلل البلوك تشين
+function openAnalyst() {
+
+    const section =
+        document.getElementById("walletAddress");
+
+    if (section) {
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        section.focus();
+    }
+}
+
+// ربط الأزرار
+document.addEventListener("DOMContentLoaded", function () {
+
+    const analystButton =
+        document.getElementById("goAnalyst");
+
+    const coreButton =
+        document.getElementById("testCore");
+
+    const securityButton =
+        document.getElementById("securityButton");
+
+    const analyzeButton =
+        document.getElementById("analyzeButton");
+
+    if (analystButton) {
+        analystButton.addEventListener(
+            "click",
+            openAnalyst
+        );
+    }
+
+    if (coreButton) {
+        coreButton.addEventListener(
+            "click",
+            testNexus
+        );
+    }
+
+    if (securityButton) {
+        securityButton.addEventListener(
+            "click",
+            runSecurityCheck
+        );
+    }
+
+    if (analyzeButton) {
+        analyzeButton.addEventListener(
+            "click",
+            analyzeAddress
+        );
+    }
+
+    NEXUS.initialize();
+
+    testNexus();
+
+    runSecurityCheck();
+
+});
+
+</script>
