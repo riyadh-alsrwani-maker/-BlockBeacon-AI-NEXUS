@@ -450,7 +450,56 @@ function testNexus() {
    BLOCKCHAIN ANALYST
 ================================== */
 
-function analyzeAddress() {
+async function analyzeAddress() {
+
+    const address =
+        document.getElementById("walletAddress").value.trim();
+
+    const network =
+        document.getElementById("network").value;
+
+    const output =
+        document.getElementById("analysisResult");
+
+    if (!address) {
+        output.textContent = "يرجى إدخال عنوان المحفظة.";
+        return;
+    }
+
+    output.textContent = "جاري الاتصال بشبكة Bitcoin...";
+
+    try {
+
+        const result = await NEXUS.analyzeAddress(
+            address,
+            network
+        );
+
+        output.textContent =
+            "BITCOIN LIVE ANALYSIS" +
+            "\n\nNetwork: " + result.network +
+            "\nAddress: " + result.address +
+            "\n\nConfirmed Balance: " +
+            result.confirmedBalance.toFixed(8) + " BTC" +
+            "\nUnconfirmed Balance: " +
+            result.unconfirmedBalance.toFixed(8) + " BTC" +
+            "\nTotal Balance: " +
+            result.totalBalance.toFixed(8) + " BTC" +
+            "\nTransaction Count: " +
+            result.transactionCount +
+            "\n\nRecent Transactions:\n" +
+            result.recentTransactions
+                .map(tx => tx.txid)
+                .join("\n") +
+            "\n\nData Source: " + result.source;
+
+    } catch (error) {
+
+        output.textContent =
+            "ANALYSIS ERROR\n" + error.message;
+
+    }
+}
 
     const address =
         document.getElementById("walletAddress").value;
