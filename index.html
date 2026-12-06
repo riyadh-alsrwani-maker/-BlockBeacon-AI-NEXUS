@@ -269,3 +269,196 @@ footer {
         <p>
             حماية البيانات وعدم جمع المفاتيح الخاصة.
         </p
+<script>
+"use strict";
+
+/* ==========================================
+   BLOCKBEACON AI - NEXUS CENTRAL ENGINE
+   VERSION 2.0
+========================================== */
+
+class NexusCore {
+
+    constructor() {
+
+        this.name = "BLOCKBEACON AI NEXUS";
+        this.version = "2.0.0";
+        this.status = "INITIALIZING";
+
+        this.logs = [];
+
+        this.api = {
+            bitcoin: "https://blockstream.info/api"
+        };
+
+        this.modules = {
+            blockchainAnalyst: true,
+            securityEngine: true,
+            walletRecovery: false,
+            aiOrchestrator: false
+        };
+    }
+
+    log(message, type = "INFO") {
+
+        const entry = {
+            time: new Date().toISOString(),
+            type,
+            message
+        };
+
+        this.logs.push(entry);
+
+        if (this.logs.length > 100) {
+            this.logs.shift();
+        }
+
+        return entry;
+    }
+
+    initialize() {
+
+        this.status = "RUNNING";
+
+        this.log(
+            "NEXUS CORE INITIALIZED",
+            "SUCCESS"
+        );
+
+        return this.getStatus();
+    }
+
+    getStatus() {
+
+        return {
+            platform: this.name,
+            version: this.version,
+            status: this.status,
+            modules: this.modules,
+            activeModules: Object.values(this.modules)
+                .filter(Boolean).length,
+            totalModules: Object.keys(this.modules).length
+        };
+    }
+
+    validateNetwork(network) {
+
+        if (network !== "bitcoin") {
+            throw new Error(
+                "هذه الشبكة لم يتم ربط مصدر بياناتها بعد."
+            );
+        }
+
+        return true;
+    }
+
+    validateAddress(address) {
+
+        const value = address.trim();
+
+        if (!value) {
+            throw new Error("يرجى إدخال عنوان المحفظة.");
+        }
+
+        const validBitcoinAddress =
+            /^(1[a-km-zA-HJ-NP-Z1-9]{25,34}|3[a-km-zA-HJ-NP-Z1-9]{25,34}|bc1[a-z0-9]{11,87})$/i;
+
+        if (!validBitcoinAddress.test(value)) {
+            throw new Error(
+                "صيغة عنوان Bitcoin غير مقبولة."
+            );
+        }
+
+        return value;
+    }
+
+    async fetchJSON(url) {
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(
+            () => controller.abort(),
+            15000
+        );
+
+        try {
+
+            const response = await fetch(url, {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                },
+                signal: controller.signal
+            });
+
+            if (!response.ok) {
+                throw new Error(
+                    "خطأ في مصدر البيانات HTTP " +
+                    response.status
+                );
+            }
+
+            return await response.json();
+
+        } catch (error) {
+
+            if (error.name === "AbortError") {
+                throw new Error(
+                    "انتهت مهلة الاتصال بمصدر البيانات."
+                );
+            }
+
+            throw error;
+
+        } finally {
+
+            clearTimeout(timeout);
+
+        }
+    }
+
+    async analyzeAddress(address, network) {
+
+        this.validateNetwork(network);
+
+        const cleanAddress =
+            this.validateAddress(address);
+
+        this.log(
+            "BITCOIN ANALYSIS STARTED"
+        );
+
+        const encodedAddress =
+            encodeURIComponent(cleanAddress);
+
+        const api = this.api.bitcoin;
+
+        const data = await this.fetchJSON(
+            api + "/address/" + encodedAddress
+        );
+
+        const confirmed = data.chain_stats || {};
+        const pending = data.mempool_stats || {};
+
+        const confirmedBalance =
+            Number(confirmed.funded_txo_sum || 0) -
+            Number(confirmed.spent_txo_sum || 0);
+
+        const pendingBalance =
+            Number(pending.funded_txo_sum || 0) -
+            Number(pending.spent_txo_sum || 0);
+
+        const transactions = await this.fetchJSON(
+            api + "/address/" +
+            encodedAddress + "/txs"
+        );
+
+        const result = {
+
+            success: true,
+
+            network: "Bitcoin",
+
+            address: cleanAddress,
+
+            confirmedBalance:
