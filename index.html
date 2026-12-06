@@ -1,23 +1,35 @@
 <!DOCTYPE html>
-
-
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="BLOCKBEACON AI NEXUS - Blockchain Intelligence Platform">
+<meta name="description" content="BLOCKBEACON AI NEXUS Blockchain Intelligence Platform">
+<meta name="theme-color" content="#07111f">
+
 <title>BLOCKBEACON AI – NEXUS</title>
 
-
 <style>
+
+:root {
+    --background: #07111f;
+    --panel: #0d1c30;
+    --card: #10243d;
+    --cyan: #36d6c4;
+    --text: #eaf2ff;
+    --muted: #afc2d8;
+    --border: #244563;
+    --success: #7de2a8;
+    --warning: #ffd27a;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background: #07111f;
-    color: #eaf2ff;
+    background: var(--background);
+    color: var(--text);
     font-family: Arial, sans-serif;
 }
 
@@ -25,11 +37,11 @@ header {
     text-align: center;
     padding: 30px 15px;
     background: #0c1b30;
-    border-bottom: 1px solid #193653;
+    border-bottom: 1px solid var(--border);
 }
 
 .logo {
-    color: #36d6c4;
+    color: var(--cyan);
     font-size: 30px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -37,13 +49,13 @@ header {
 
 .subtitle {
     margin-top: 10px;
-    color: #a8c6dc;
+    color: var(--muted);
 }
 
 main {
     max-width: 1100px;
     margin: auto;
-    padding: 25px;
+    padding: 24px;
 }
 
 .hero {
@@ -58,71 +70,59 @@ main {
 .hero p {
     max-width: 750px;
     margin: 20px auto;
-    color: #b6c6d9;
+    color: var(--muted);
     line-height: 2;
 }
 
 .badge {
     display: inline-block;
-    color: #45dfbd;
-    border: 1px solid #1b9b86;
+    color: var(--success);
+    border: 1px solid #258e79;
     padding: 10px 18px;
-    border-radius: 20px;
+    border-radius: 25px;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
     gap: 18px;
 }
 
 .card {
-    background: #10223a;
-    border: 1px solid #203d5d;
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 15px;
     padding: 22px;
 }
 
 .card h3 {
-    color: #36d6c4;
+    color: var(--cyan);
 }
 
 .card p {
-    color: #b6c6d9;
+    color: var(--muted);
     line-height: 1.8;
 }
 
-button {
-    background: #12a994;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 9px;
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-    margin: 5px;
-}
-
-button:hover {
-    background: #0c8979;
-}
-
 .panel {
-    max-width: 900px;
+    max-width: 920px;
     margin: 30px auto;
     padding: 25px;
     background: #071426;
-    border: 1px solid #00d9ff;
+    border: 1px solid #176b83;
     border-radius: 18px;
 }
 
 .panel h2 {
-    color: #00eaff;
+    color: var(--cyan);
     text-align: center;
 }
 
-.panel input,
-.panel select {
+input,
+select {
     width: 100%;
     padding: 13px;
     margin: 10px 0;
@@ -132,6 +132,32 @@ button:hover {
     color: white;
 }
 
+input {
+    direction: ltr;
+    text-align: left;
+}
+
+button {
+    background: #12a994;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #0c8979;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
 .result {
     background: #10223a;
     border-radius: 10px;
@@ -139,6 +165,7 @@ button:hover {
     margin-top: 15px;
     line-height: 2;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 footer {
@@ -148,557 +175,165 @@ footer {
 }
 
 @media(max-width:600px) {
-    .logo { font-size: 23px; }
-    .hero h1 { font-size: 25px; }
-    main { padding: 15px; }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
 }
+
 </style>
-
-
 </head>
-
 
 <body>
 
-
 <header>
-    <div class="logo">BLOCKBEACON AI</div>
-    <div class="subtitle">NEXUS INTELLIGENCE PLATFORM</div>
-</header>
 
+    <div class="logo">
+        BLOCKBEACON AI
+    </div>
+
+    <div class="subtitle">
+        NEXUS INTELLIGENCE PLATFORM
+    </div>
+
+</header>
 
 <main>
 
-
 <section class="hero">
-    <div class="badge">● NEXUS INITIALIZATION</div>
 
+    <div class="badge">
+        ● NEXUS CORE
+    </div>
 
-<h1>مرحباً بك في BlockBeacon AI</h1>
+    <h1>
+        مرحباً بك في BlockBeacon AI
+    </h1>
 
-<p>
-    منصة متخصصة في تحليل بيانات البلوك تشين،
-    وفحص العناوين العامة، وتقييم أمان المحافظ الرقمية،
-    ومساعدة المستخدمين على فهم خيارات الاسترداد.
-</p>
+    <p>
+        منصة ذكية لتحليل بيانات البلوك تشين،
+        وفحص عناوين المحافظ الرقمية،
+        وتحليل المعاملات،
+        وتقديم أدوات أمنية متقدمة.
+    </p>
 
-<button onclick="showSection('analyst')">
-    ابدأ التحليل
-</button>
+    <button id="goAnalyst">
+        ابدأ التحليل
+    </button>
 
 </section>
-
 
 <section class="grid">
 
-
-<div class="card">
-    <h3>🧠 NEXUS CORE</h3>
-    <p>المحرك المركزي لتنسيق وحدات المنصة.</p>
-</div>
-
-<div class="card">
-    <h3>🔍 BLOCKCHAIN ANALYST</h3>
-    <p>استقبال عناوين المحافظ العامة وتحضير طلبات التحليل.</p>
-</div>
-
-<div class="card">
-    <h3>🔐 SECURITY ENGINE</h3>
-    <p>إعدادات حماية البيانات وعدم جمع المفاتيح الخاصة.</p>
-</div>
-
-<div class="card">
-    <h3>♻️ WALLET RECOVERY</h3>
-    <p>واجهة مستقبلية لفحص ملفات النسخ الاحتياطية محلياً.</p>
-</div>
-
-</section>
-
-
-<section class="panel">
-    <h2>NEXUS CENTRAL INTELLIGENCE</h2>
-
-
-<div id="systemStatus" class="result">
-    جاري تهيئة النظام...
-</div>
-
-<button onclick="testNexus()">
-    TEST NEXUS CORE
-</button>
-
-</section>
-
-
-<section class="panel" id="analyst">
-
-
-<h2>BLOCKCHAIN ANALYST</h2>
-
-<label>اختر الشبكة:</label>
-
-<select id="network">
-    <option value="bitcoin">Bitcoin</option>
-    <option value="ethereum">Ethereum</option>
-    <option value="bnb">BNB Chain</option>
-    <option value="polygon">Polygon</option>
-</select>
-
-<label>عنوان المحفظة العامة:</label>
-
-<input
-    id="walletAddress"
-    type="text"
-    placeholder="أدخل عنواناً عاماً فقط"
-    dir="ltr"
->
-
-<button onclick="analyzeAddress()">
-    ANALYZE ADDRESS
-</button>
-
-<div id="analysisResult" class="result">
-    بانتظار إدخال عنوان عام.
-</div>
-
-</section>
-
-
-<section class="panel">
-
-
-<h2>SECURITY ENGINE</h2>
-
-<div id="securityResult" class="result">
-    جاري تهيئة إعدادات الأمان...
-</div>
-
-<button onclick="runSecurityCheck()">
-    RUN SECURITY CHECK
-</button>
-
-</section>
-
-
-<footer>
-    BLOCKBEACON AI – NEXUS © 2026
-    <br>
-    Prototype Edition
-</footer>
-
-
-<script>
-"use strict";
-
-/* ==================================
-   NEXUS CORE - CENTRAL ENGINE
-================================== */
-
-class NexusCore {
-
-    constructor() {
-
-        this.name = "BLOCKBEACON AI NEXUS";
-        this.version = "1.0.0";
-        this.status = "READY";
-
-        this.modules = {
-            blockchainAnalyst: true,
-            securityEngine: true,
-            walletRecovery: true,
-            aiOrchestrator: true
-        };
-
-        this.logs = [];
-    }
-
-    log(message, type = "INFO") {
-
-        const entry = {
-            timestamp: new Date().toISOString(),
-            type: type,
-            message: message
-        };
-
-        this.logs.push(entry);
-
-        return entry;
-    }
-
-    initialize() {
-
-        this.status = "RUNNING";
-
-        this.log("NEXUS CORE initialized");
-
-        return this.getStatus();
-    }
-
-    getStatus() {
-
-        return {
-            platform: this.name,
-            version: this.version,
-            status: this.status,
-            modules: this.modules,
-            activeModules:
-                Object.values(this.modules).filter(Boolean).length
-        };
-    }
-
-    async analyzeAddress(address, network) {
-
-        if (
-            typeof address !== "string" ||
-            !address.trim()
-        ) {
-            throw new Error("يرجى إدخال عنوان المحفظة.");
-        }
-
-        const supportedNetworks = [
-            "bitcoin",
-            "ethereum",
-            "bnb",
-            "polygon"
-        ];
-
-        if (!supportedNetworks.includes(network)) {
-            throw new Error("الشبكة غير مدعومة.");
-        }
-
-        this.log("Address analysis request: " + network);
-
-        return {
-            success: true,
-            network: network,
-            address: address.trim(),
-            analysisStatus: "REQUEST_RECEIVED",
-            message:
-                "تم استلام العنوان. يلزم ربط مصدر بيانات خارجي لإجراء تحليل فعلي.",
-            timestamp: new Date().toISOString()
-        };
-    }
-
-    securityCheck() {
-
-        this.log("Security check initialized");
-
-        return {
-            secureMode: true,
-            privateKeysCollected: false,
-            seedPhrasesCollected: false,
-            localDataProtection: true,
-            status: "INITIALIZED"
-        };
-    }
-
-    getLogs() {
-        return [...this.logs];
-    }
-}
-
-/* ==================================
-   CREATE CENTRAL INSTANCE
-================================== */
-
-const NEXUS = new NexusCore();
-
-window.NEXUS = NEXUS;
-
-/* ==================================
-   PLATFORM INITIALIZATION
-================================== */
-
-function startPlatform() {
-
-    NEXUS.initialize();
-
-    testNexus();
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-}
-
-/* ==================================
-   NEXUS STATUS TEST
-================================== */
-
-function testNexus() {
-
-    const output =
-        document.getElementById("systemStatus");
-
-    const result = NEXUS.getStatus();
-
-    output.innerHTML =
-        "<strong>STATUS:</strong> " +
-        result.status +
-        "<br>" +
-        "<strong>PLATFORM:</strong> " +
-        result.platform +
-        "<br>" +
-        "<strong>VERSION:</strong> " +
-        result.version +
-        "<br>" +
-        "<strong>REGISTERED MODULES:</strong> " +
-        result.activeModules;
-}
-
-/* ==================================
-   BLOCKCHAIN ANALYST
-================================== */
-
-async function analyzeAddress() {
-
-    const address =
-        document.getElementById("walletAddress").value.trim();
-
-    const network =
-        document.getElementById("network").value;
-
-    const output =
-        document.getElementById("analysisResult");
-
-    if (!address) {
-        output.textContent = "يرجى إدخال عنوان المحفظة.";
-        return;
-    }
-
-    output.textContent = "جاري الاتصال بشبكة Bitcoin...";
-
-    try {
-
-        const result = await NEXUS.analyzeAddress(
-            address,
-            network
-        );
-
-        output.textContent =
-            "BITCOIN LIVE ANALYSIS" +
-            "\n\nNetwork: " + result.network +
-            "\nAddress: " + result.address +
-            "\n\nConfirmed Balance: " +
-            result.confirmedBalance.toFixed(8) + " BTC" +
-            "\nUnconfirmed Balance: " +
-            result.unconfirmedBalance.toFixed(8) + " BTC" +
-            "\nTotal Balance: " +
-            result.totalBalance.toFixed(8) + " BTC" +
-            "\nTransaction Count: " +
-            result.transactionCount +
-            "\n\nRecent Transactions:\n" +
-            result.recentTransactions
-                .map(tx => tx.txid)
-                .join("\n") +
-            "\n\nData Source: " + result.source;
-
-    } catch (error) {
-
-        output.textContent =
-            "ANALYSIS ERROR\n" + error.message;
-
-    }
-}
-
-    const address =
-        document.getElementById("walletAddress").value;
-
-    const network =
-        document.getElementById("network").value;
-
-    const output =
-        document.getElementById("analysisResult");
-
-    try {
-
-        const result =
-            NEXUS.analyzeAddress(address, network);
-
-        output.innerHTML =
-            "<strong>REQUEST RECEIVED</strong><br>" +
-            "Network: " + result.network +
-            "<br>Address: " + result.address +
-            "<br>Status: " + result.analysisStatus +
-            "<br>" + result.message;
-
-    } catch (error) {
-
-        output.textContent = error.message;
-    }
-}
-
-/* ==================================
-   SECURITY ENGINE
-================================== */
-
-function runSecurityCheck() {
-
-    const result = NEXUS.securityCheck();
-
-    document.getElementById("securityResult").innerHTML =
-        "Security Status: " + result.status +
-        "<br>Private Keys Collected: NO" +
-        "<br>Seed Phrases Collected: NO" +
-        "<br>Secure Mode: ACTIVE";
-}
-
-/* ==================================
-   NAVIGATION
-================================== */
-
-function showSection(id) {
-
-    document.getElementById(id).scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-/* ==================================
-   START SYSTEM
-================================== */
-
-NEXUS.initialize();
-
-testNexus();
-
-runSecurityCheck();
-
-</script>
-<section id="nexus-console" style="max-width:1100px;margin:30px auto;padding:20px;background:#101f32;border:1px solid #1c3d5c;border-radius:15px;color:white;">
-
-    <h2 style="color:#36d9ff;">NEXUS AI CENTRAL ENGINE</h2>
-
-    <p>محرك التحليل المركزي لمنصة BLOCKBEACON AI</p>
-
-    <label>اختر الشبكة:</label>
-
-    <select id="network" style="width:100%;padding:12px;margin:10px 0;background:#07111f;color:white;border:1px solid #36d9ff;border-radius:8px;">
-        <option value="Bitcoin">Bitcoin</option>
-        <option value="Ethereum">Ethereum</option>
-        <option value="BNB Smart Chain">BNB Smart Chain</option>
-        <option value="Polygon">Polygon</option>
-        <option value="Solana">Solana</option>
-    </select>
-
-    <label>عنوان المحفظة العام:</label>
-
-    <input
-        id="walletAddress"
-        type="text"
-        placeholder="أدخل عنوان المحفظة العام فقط"
-        style="width:100%;box-sizing:border-box;padding:12px;margin:10px 0;background:#07111f;color:white;border:1px solid #36d9ff;border-radius:8px;"
-    >
-
-    <button
-        onclick="NEXUS.analyzeAddress()"
-        style="width:100%;padding:14px;background:#087fa5;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;">
-        START ANALYSIS
-    </button>
-
-    <div id="nexus-result" style="margin-top:20px;padding:15px;background:#07111f;border-radius:8px;min-height:50px;">
-        SYSTEM READY
+    <div class="card">
+        <h3>🧠 NEXUS CORE</h3>
+        <p>
+            المحرك المركزي لإدارة وحدات المنصة.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🔍 BLOCKCHAIN ANALYST</h3>
+        <p>
+            تحليل العناوين العامة وبيانات الشبكات.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🔐 SECURITY ENGINE</h3>
+        <p>
+            حماية البيانات وعدم جمع المفاتيح الخاصة.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>♻️ WALLET RECOVERY</h3>
+        <p>
+            أدوات مستقبلية لفحص النسخ الاحتياطية محلياً.
+        </p>
     </div>
 
 </section>
 
-<script>
-"use strict";
+<section class="panel">
 
-class NexusCore {
+    <h2>NEXUS CENTRAL INTELLIGENCE</h2>
 
-    constructor() {
-        this.name = "BLOCKBEACON AI NEXUS";
-        this.version = "1.0";
-        this.status = "INITIALIZED";
-        this.logs = [];
-    }
+    <div id="systemStatus" class="result">
+        جاري تهيئة النظام...
+    </div>
 
-    initialize() {
-        this.status = "ONLINE";
+    <button id="testCore">
+        TEST NEXUS CORE
+    </button>
 
-        this.log("NEXUS CORE INITIALIZED");
+</section>
 
-        return true;
-    }
+<section class="panel" id="analyst">
 
-    log(message) {
-        this.logs.push({
-            message: message,
-            time: new Date().toISOString()
-        });
-    }
+    <h2>BLOCKCHAIN ANALYST</h2>
 
-    getStatus() {
-        return {
-            name: this.name,
-            version: this.version,
-            status: this.status,
-            logs: this.logs.length
-        };
-    }
+    <label for="network">
+        اختر الشبكة:
+    </label>
 
-    analyzeAddress() {
+    <select id="network">
+        <option value="bitcoin">Bitcoin</option>
+        <option value="ethereum">Ethereum</option>
+        <option value="bnb">BNB Chain</option>
+        <option value="polygon">Polygon</option>
+    </select>
 
-        const address =
-            document.getElementById("walletAddress").value.trim();
+    <label for="walletAddress">
+        عنوان المحفظة العام:
+    </label>
 
-        const network =
-            document.getElementById("network").value;
+    <input
+        id="walletAddress"
+        type="text"
+        placeholder="أدخل عنواناً عاماً فقط"
+        autocomplete="off"
+    >
 
-        const result =
-            document.getElementById("nexus-result");
+    <button id="analyzeButton">
+        ANALYZE ADDRESS
+    </button>
 
-        if (!address) {
-            result.innerHTML =
-                "يرجى إدخال عنوان المحفظة العام أولاً.";
-            return;
-        }
+    <div id="analysisResult" class="result">
+        بانتظار إدخال عنوان عام.
+    </div>
 
-        if (address.length < 10) {
-            result.innerHTML =
-                "العنوان قصير جداً. يرجى التحقق منه.";
-            return;
-        }
+</section>
 
-        this.log("ADDRESS ANALYSIS REQUESTED");
+<section class="panel">
 
-        result.innerHTML = `
-            <h3 style="color:#36d9ff;">ANALYSIS REQUEST RECEIVED</h3>
-            <p>Network: ${network}</p>
-            <p>Address: ${this.escapeHTML(address)}</p>
-            <p>Engine Status: ${this.status}</p>
-            <p style="color:#ffc857;">
-                تم استقبال العنوان بنجاح.
-                يتطلب جلب الرصيد والمعاملات ربط مصدر بيانات حقيقي بالشبكة.
-            </p>
-            <p style="color:#8ee6a5;">
-                لم يتم طلب أي مفتاح خاص أو عبارة استرداد.
-            </p>
-        `;
-    }
+    <h2>SECURITY ENGINE</h2>
 
-    escapeHTML(value) {
-        return value.replace(/[&<>"']/g, function(character) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[character];
-        });
-    }
+    <div id="securityResult" class="result">
+        إعدادات الأمان جاهزة.
+    </div>
 
-}
+    <button id="securityButton">
+        RUN SECURITY CHECK
+    </button>
 
+</section>
 
+<footer>
 
-NEXUS.initialize();
-testNexus();
-runSecurityCheck();
+    BLOCKBEACON AI – NEXUS © 2026
 
-</script>
+    <br>
 
-</body>
-</html>
+    Prototype Edition
+
+</footer>
