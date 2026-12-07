@@ -2,10 +2,12 @@
   "name": "nexus-backend-core",
   "version": "1.0.0",
   "private": true,
-  "description": "Central backend for NEXUS PAY AI",
-  "main": "server.js",
+  "description": "Central backend for BLOCKBEACON AI NEXUS",
+  "type": "module",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node src/server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22"
