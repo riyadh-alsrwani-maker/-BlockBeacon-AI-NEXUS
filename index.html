@@ -1,721 +1,266 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07111f">
 
-<title>NEXUS PAY AI</title>
+<meta name="description"
+content="BlockBeacon AI NEXUS Intelligence Platform">
+
+<title>BLOCKBEACON AI NEXUS</title>
 
 <style>
-:root{
---bg:#07111f;
---panel:#0d1c30;
---card:#112943;
---cyan:#36d6c4;
---green:#7de2a8;
---red:#ff7777;
---gold:#ffd27a;
---text:#eaf2ff;
---muted:#a9bdd3;
---border:#254563;
+
+* {
+    box-sizing: border-box;
 }
 
-*{box-sizing:border-box}
-
-body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font-family:Arial,sans-serif;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #07111f;
+    color: #eaf2ff;
 }
 
-header{
-background:var(--panel);
-padding:22px;
-text-align:center;
-border-bottom:1px solid var(--border);
+header {
+    text-align: center;
+    padding: 25px;
+    background: #0c1b30;
+    border-bottom: 1px solid #193653;
 }
 
-.logo{
-font-size:27px;
-font-weight:bold;
-color:var(--cyan);
-letter-spacing:2px;
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #36d6c4;
 }
 
-header p{
-color:var(--muted);
-font-size:13px;
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
 }
 
-main{
-max-width:1200px;
-margin:auto;
-padding:18px;
+.hero {
+    text-align: center;
+    padding: 45px 10px;
 }
 
-.hero{
-text-align:center;
-padding:25px 10px;
+h1 {
+    font-size: 32px;
 }
 
-.hero h1{
-color:var(--cyan);
+p {
+    color: #b6c6d9;
+    line-height: 1.9;
 }
 
-.hero p{
-color:var(--muted);
-line-height:2;
+.status {
+    color: #45dfbd;
+    border: 1px solid #1b9b86;
+    padding: 10px 18px;
+    border-radius: 20px;
+    display: inline-block;
 }
 
-.badge{
-display:inline-block;
-padding:9px 17px;
-border:1px solid var(--green);
-border-radius:30px;
-color:var(--green);
+.grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
 }
 
-button{
-background:#12a994;
-border:0;
-padding:12px 18px;
-border-radius:8px;
-color:white;
-font-weight:bold;
-cursor:pointer;
-margin:4px;
+.card {
+    background: #10223a;
+    border: 1px solid #203d5d;
+    border-radius: 15px;
+    padding: 22px;
 }
 
-button:hover{
-opacity:.85;
+.card h3 {
+    color: #36d6c4;
 }
 
-.grid{
-display:grid;
-grid-template-columns:
-repeat(auto-fit,minmax(220px,1fr));
-gap:14px;
+button {
+    background: #12a994;
+    border: 0;
+    padding: 14px 25px;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
 }
 
-.card{
-background:var(--card);
-padding:19px;
-border:1px solid var(--border);
-border-radius:13px;
+button:hover {
+    background: #0c8979;
 }
 
-.card h3{
-color:var(--cyan);
+.dashboard {
+    margin: 30px auto;
+    padding: 25px;
+    max-width: 900px;
+    background: #071426;
+    border: 1px solid #00d9ff;
+    border-radius: 18px;
+    text-align: center;
 }
 
-.card p{
-color:var(--muted);
-line-height:1.8;
+.dashboard h2 {
+    color: #00eaff;
 }
 
-.status{
-color:var(--green);
-font-size:12px;
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8195ad;
 }
 
-.panel{
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:14px;
-padding:20px;
-margin-top:25px;
-}
-
-.panel h2{
-color:var(--cyan);
-}
-
-input,select{
-width:100%;
-padding:13px;
-margin:8px 0;
-background:#10243b;
-color:white;
-border:1px solid var(--border);
-border-radius:8px;
-}
-
-.result{
-background:#071827;
-padding:15px;
-border-radius:9px;
-margin-top:12px;
-line-height:2;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-}
-
-.green{color:var(--green)}
-.red{color:var(--red)}
-.gold{color:var(--gold)}
-
-.nav{
-display:flex;
-gap:7px;
-flex-wrap:wrap;
-justify-content:center;
-margin:20px 0;
-}
-
-.section{
-display:none;
-}
-
-.section.active{
-display:block;
-}
-
-.stat{
-font-size:23px;
-font-weight:bold;
-color:var(--green);
-}
-
-footer{
-text-align:center;
-padding:30px;
-color:var(--muted);
-}
-
-@media(max-width:600px){
-.logo{font-size:22px}
-main{padding:12px}
-}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">NEXUS PAY AI</div>
-<p>GLOBAL FINANCIAL INTELLIGENCE</p>
+
+<div class="logo">
+BLOCKBEACON AI
+</div>
+
+<div>
+NEXUS INTELLIGENCE PLATFORM
+</div>
+
 </header>
 
 <main>
 
 <section class="hero">
 
-<div class="badge">
-● NEXUS CORE INITIALIZED
+<div class="status">
+● النسخة الأولية قيد التطوير
 </div>
 
-<h1>العقل المركزي المالي الذكي</h1>
+<h1>
+مرحباً بك في BlockBeacon AI
+</h1>
 
 <p>
-منظومة موحدة للذكاء الاصطناعي
-والمدفوعات والتحليل المالي
-وإدارة الأصول الرقمية.
+منصة ذكاء اصطناعي لتحليل البلوك تشين
+وفحص المحافظ الرقمية ومساعدة المستخدمين
+على فهم بياناتهم.
 </p>
 
-<button onclick="systemCheck()">
-فحص النظام
+<button onclick="startPlatform()">
+ابدأ الآن
 </button>
 
 </section>
 
-<nav class="nav">
-
-<button onclick="showSection('dashboard')">
-الرئيسية
-</button>
-
-<button onclick="showSection('ai')">
-PROFESSOR AI
-</button>
-
-<button onclick="showSection('payments')">
-المدفوعات
-</button>
-
-<button onclick="showSection('wealth')">
-الثروة
-</button>
-
-<button onclick="showSection('security')">
-الأمن
-</button>
-
-<button onclick="showSection('treasury')">
-خزينة المالك
-</button>
-
-</nav>
-
-<!-- DASHBOARD -->
-
-<section id="dashboard" class="section active">
-
-<h2>لوحة القيادة المركزية</h2>
-
-<div class="grid">
+<section class="grid">
 
 <div class="card">
 <h3>🧠 NEXUS CORE</h3>
-<p>إدارة وحدات النظام.</p>
-<div class="status">● يعمل محلياً</div>
-</div>
-
-<div class="card">
-<h3>🤖 PROFESSOR AI</h3>
-<p>واجهة محرك الذكاء الاصطناعي.</p>
-<div class="status">● بانتظار الربط</div>
-</div>
-
-<div class="card">
-<h3>💳 NEXUS PAY</h3>
-<p>إدارة عمليات الدفع.</p>
-<div class="status">● وضع تجريبي</div>
-</div>
-
-<div class="card">
-<h3>🌍 GLOBAL INTELLIGENCE</h3>
-<p>تحليل العملات والأسواق.</p>
-<div class="status">● بانتظار مصادر البيانات</div>
-</div>
-
-<div class="card">
-<h3>📈 NEXUS WEALTH</h3>
-<p>إدارة الاستثمارات.</p>
-<div class="status">● وضع تجريبي</div>
-</div>
-
-<div class="card">
-<h3>🔐 SECURITY GUARDIAN</h3>
-<p>مراقبة إعدادات الحماية.</p>
-<div class="status">● حماية الواجهة الأساسية</div>
-</div>
-
-<div class="card">
-<h3>💵 OWNER TREASURY</h3>
-<p>إدارة الأرباح بالدولار وUSDT.</p>
-<div class="status">● وضع تجريبي</div>
+<p>العقل المركزي لتنسيق عمليات المنصة.</p>
 </div>
 
 <div class="card">
 <h3>🔍 BLOCKCHAIN ANALYST</h3>
-<p>تحليل بيانات المحافظ العامة.</p>
-<div class="status">● بانتظار API</div>
+<p>تحليل بيانات المعاملات والعناوين العامة.</p>
 </div>
 
+<div class="card">
+<h3>🔐 SECURITY ENGINE</h3>
+<p>فحص أمني وتقييم المخاطر.</p>
 </div>
 
-<div class="panel">
-
-<h2>حالة النظام</h2>
-
-<div id="systemResult" class="result">
-NEXUS CORE جاهز للفحص.
-</div>
-
+<div class="card">
+<h3>♻️ WALLET RECOVERY</h3>
+<p>تحليل ملفات المحافظ محلياً وبأمان.</p>
 </div>
 
 </section>
 
-<!-- AI -->
+<section class="dashboard">
 
-<section id="ai" class="section">
+<h2>BLOCKBEACON AI</h2>
 
-<div class="panel">
+<h3>NEXUS CENTRAL INTELLIGENCE</h3>
 
-<h2>🤖 PROFESSOR AI</h2>
+<div id="nexus-status">
+CHECKING SYSTEM...
+</div>
 
-<p>
-واجهة العقل التحليلي المركزي.
-</p>
+<div id="nexus-details"
+style="margin-top:20px;line-height:2;">
+</div>
 
-<input id="aiQuestion"
-placeholder="اكتب سؤالك أو طلب التحليل">
-
-<button onclick="analyze()">
-إرسال الطلب
+<button onclick="testNexus()">
+TEST NEXUS CORE
 </button>
-
-<div id="aiResult" class="result">
-محرك الذكاء الاصطناعي غير مربوط بعد.
-</div>
-
-</div>
-
-</section>
-
-<!-- PAYMENTS -->
-
-<section id="payments" class="section">
-
-<div class="panel">
-
-<h2>💳 NEXUS PAY</h2>
-
-<label>نوع العملة</label>
-
-<select id="currency">
-<option value="USD">USD</option>
-<option value="USDT">USDT</option>
-</select>
-
-<label>المبلغ</label>
-
-<input id="amount"
-type="number"
-min="0"
-step="0.01"
-placeholder="أدخل المبلغ">
-
-<button onclick="preparePayment()">
-تسجيل عملية تجريبية
-</button>
-
-<div id="paymentResult" class="result">
-لا توجد عمليات مسجلة.
-</div>
-
-</div>
-
-</section>
-
-<!-- WEALTH -->
-
-<section id="wealth" class="section">
-
-<div class="panel">
-
-<h2>📈 NEXUS WEALTH</h2>
-
-<p>
-إدارة رأس المال والأصول المالية.
-</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>USD</h3>
-<div class="stat" id="usdBalance">0.00</div>
-</div>
-
-<div class="card">
-<h3>USDT</h3>
-<div class="stat" id="usdtBalance">0.00</div>
-</div>
-
-</div>
-
-<p class="gold">
-الأرصدة المعروضة تجريبية وليست أموالاً فعلية.
-</p>
-
-</div>
-
-</section>
-
-<!-- SECURITY -->
-
-<section id="security" class="section">
-
-<div class="panel">
-
-<h2>🔐 SECURITY GUARDIAN</h2>
-
-<div class="result">
-
-حالة الحماية:
-
-- لا يتم تخزين كلمات المرور.
-- لا يتم طلب المفاتيح الخاصة.
-- لا يتم تنفيذ تحويلات حقيقية.
-- لا توجد مفاتيح API داخل الواجهة.
-- يلزم خادم آمن لحماية حسابات المستخدمين.
-
-</div>
-
-</div>
-
-</section>
-
-<!-- TREASURY -->
-
-<section id="treasury" class="section">
-
-<div class="panel">
-
-<h2>💵 OWNER TREASURY</h2>
-
-<p>
-خزينة أرباح المشروع.
-</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>أرباح USD</h3>
-<div class="stat" id="ownerUSD">0.00</div>
-</div>
-
-<div class="card">
-<h3>أرباح USDT</h3>
-<div class="stat" id="ownerUSDT">0.00</div>
-</div>
-
-</div>
-
-<p class="gold">
-لا توجد حسابات بنكية أو محافظ مرتبطة حالياً.
-</p>
-
-</div>
 
 </section>
 
 </main>
 
 <footer>
-NEXUS PAY AI © 2026
-<br>
-GLOBAL FINANCIAL INTELLIGENCE
+BlockBeacon AI – NEXUS © 2026
 </footer>
 
 <script>
 
-"use strict";
-
-const STORAGE_KEY = "nexus_pay_ai_v1";
-
-let state = {
-transactions: [],
-balances: {
-USD: 0,
-USDT: 0
-},
-owner: {
-USD: 0,
-USDT: 0
-}
-};
-
-function loadState(){
-
-try{
-
-const saved = localStorage.getItem(STORAGE_KEY);
-
-if(saved){
-
-const parsed = JSON.parse(saved);
-
-if(
-parsed &&
-Array.isArray(parsed.transactions) &&
-parsed.balances &&
-parsed.owner
-){
-
-state = parsed;
-
+function startPlatform() {
+    alert("مرحباً بك في BlockBeacon AI NEXUS");
 }
 
+function testNexus() {
+
+    const status =
+    document.getElementById("nexus-status");
+
+    const details =
+    document.getElementById("nexus-details");
+
+    if (!window.NEXUS) {
+
+        status.textContent = "SYSTEM ERROR";
+
+        details.textContent =
+        "NEXUS CORE NOT LOADED";
+
+        return;
+    }
+
+    const result = window.NEXUS.getStatus();
+
+    status.textContent =
+    "NEXUS CORE: " + result.status;
+
+    details.innerHTML =
+    "Platform: " + result.platform + "<br>" +
+    "Version: " + result.version + "<br>" +
+    "Registered Modules: " + result.activeModules;
 }
-
-}catch(error){
-
-console.error("Storage error:",error);
-
-}
-
-}
-
-function saveState(){
-
-try{
-
-localStorage.setItem(
-STORAGE_KEY,
-JSON.stringify(state)
-);
-
-}catch(error){
-
-console.error("Save error:",error);
-
-}
-
-}
-
-function showSection(id){
-
-document.querySelectorAll(".section")
-.forEach(section=>{
-section.classList.remove("active");
-});
-
-const target = document.getElementById(id);
-
-if(target){
-target.classList.add("active");
-}
-
-}
-
-function systemCheck(){
-
-const result = {
-
-core:"READY",
-storage:"READY",
-ai:"NOT CONNECTED",
-payments:"DEMO MODE",
-banking:"NOT CONNECTED",
-security:"BASIC FRONTEND ONLY"
-
-};
-
-document.getElementById("systemResult")
-.textContent = JSON.stringify(
-result,
-null,
-2
-);
-
-}
-
-function analyze(){
-
-const question =
-document.getElementById("aiQuestion")
-.value.trim();
-
-const result =
-document.getElementById("aiResult");
-
-if(!question){
-
-result.textContent =
-"يرجى كتابة طلب التحليل أولاً.";
-
-return;
-
-}
-
-result.textContent =
-"تم استقبال الطلب محلياً.\n"+
-"محرك PROFESSOR AI يحتاج إلى ربط API آمن بخادم خلفي قبل تنفيذ التحليل الحقيقي.";
-
-}
-
-function preparePayment(){
-
-const amount = Number(
-document.getElementById("amount").value
-);
-
-const currency =
-document.getElementById("currency").value;
-
-const result =
-document.getElementById("paymentResult");
-
-if(!Number.isFinite(amount) || amount <= 0){
-
-result.textContent =
-"يرجى إدخال مبلغ صحيح أكبر من صفر.";
-
-return;
-
-}
-
-if(amount > 1000000000){
-
-result.textContent =
-"المبلغ يتجاوز الحد التجريبي.";
-
-return;
-
-}
-
-const transaction = {
-
-id:"NX-"+Date.now(),
-
-amount:amount,
-
-currency:currency,
-
-status:"SIMULATED",
-
-date:new Date().toISOString()
-
-};
-
-state.transactions.push(transaction);
-
-state.balances[currency] += amount;
-
-saveState();
-
-updateDashboard();
-
-result.textContent =
-"تم تسجيل عملية تجريبية فقط.\n"+
-"رقم العملية: "+transaction.id+
-"\nالمبلغ: "+amount+
-"\nالعملة: "+currency+
-"\nالحالة: SIMULATED";
-
-}
-
-function updateDashboard(){
-
-document.getElementById("usdBalance")
-.textContent =
-state.balances.USD.toFixed(2);
-
-document.getElementById("usdtBalance")
-.textContent =
-state.balances.USDT.toFixed(2);
-
-document.getElementById("ownerUSD")
-.textContent =
-state.owner.USD.toFixed(2);
-
-document.getElementById("ownerUSDT")
-.textContent =
-state.owner.USDT.toFixed(2);
-
-}
-
-loadState();
-
-updateDashboard();
 
 </script>
 
 <script src="./nexus-core.js"></script>
 
 <script>
-"use strict";
 
 if (window.NEXUS) {
 
-    const coreStatus = window.NEXUS.initialize();
+    window.NEXUS.initialize();
 
-    console.log("NEXUS CORE:", coreStatus);
-
-    document.getElementById("systemResult").textContent =
-        JSON.stringify(coreStatus, null, 2);
+    testNexus();
 
 } else {
 
-    console.error("NEXUS CORE failed to load.");
-
-    document.getElementById("systemResult").textContent =
-        "NEXUS CORE FAILED TO LOAD";
+    document.getElementById("nexus-status")
+    .textContent = "NEXUS CORE FAILED TO LOAD";
 
 }
+
 </script>
 
 </body>
