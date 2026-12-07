@@ -691,7 +691,23 @@ state.owner.USDT.toFixed(2);
 loadState();
 
 updateDashboard();
+<script src="nexus-core.js"></script>
 
+<script>
+"use strict";
+
+// Initialize NEXUS CORE
+if (window.NEXUS) {
+    const coreStatus = window.NEXUS.initialize();
+
+    console.log("NEXUS CORE:", coreStatus);
+} else {
+    console.error("NEXUS CORE failed to load.");
+}
+</script>
+
+</body>
+</html>
 </script>
 
 </body>
