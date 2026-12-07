@@ -1,226 +1,218 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="BLOCKBEACON AI - NEXUS Blockchain Intelligence Platform">
 <meta name="theme-color" content="#07111f">
+<meta name="description" content="NEXUS PAY AI - Global Financial Intelligence Platform">
 
-<title>BLOCKBEACON AI – NEXUS</title>
+<title>NEXUS PAY AI</title>
 
 <style>
-
 :root {
-    --background: #07111f;
-    --panel: #0d1c30;
-    --card: #10243d;
-    --cyan: #36d6c4;
-    --text: #eaf2ff;
-    --muted: #afc2d8;
-    --border: #244563;
-    --success: #7de2a8;
-    --warning: #ffd27a;
-    --danger: #ff7777;
+    --bg:#07111f;
+    --panel:#0d1c30;
+    --card:#10243d;
+    --cyan:#36d6c4;
+    --text:#eaf2ff;
+    --muted:#afc2d8;
+    --border:#244563;
+    --green:#7de2a8;
+    --red:#ff7777;
+    --yellow:#ffd27a;
 }
 
 * {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+    box-sizing:border-box;
 }
 
 body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font-family: Arial, sans-serif;
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
 }
 
 header {
-    text-align: center;
-    padding: 30px 15px;
-    background: #0c1b30;
-    border-bottom: 1px solid var(--border);
+    background:var(--panel);
+    padding:25px 15px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
 }
 
 .logo {
-    color: var(--cyan);
-    font-size: 30px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    font-size:28px;
+    font-weight:bold;
+    color:var(--cyan);
+    letter-spacing:2px;
 }
 
 .subtitle {
-    margin-top: 10px;
-    color: var(--muted);
+    color:var(--muted);
+    margin-top:9px;
 }
 
 main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 24px;
+    max-width:1150px;
+    margin:auto;
+    padding:20px;
 }
 
 .hero {
-    text-align: center;
-    padding: 45px 10px;
+    text-align:center;
+    padding:35px 10px;
 }
 
 .hero h1 {
-    font-size: 32px;
+    font-size:29px;
 }
 
 .hero p {
-    max-width: 750px;
-    margin: 20px auto;
-    color: var(--muted);
-    line-height: 2;
+    color:var(--muted);
+    line-height:2;
 }
 
 .badge {
-    display: inline-block;
-    color: var(--success);
-    border: 1px solid #258e79;
-    padding: 10px 18px;
-    border-radius: 25px;
+    display:inline-block;
+    padding:10px 18px;
+    border:1px solid #258e79;
+    border-radius:30px;
+    color:var(--green);
+}
+
+.section-title {
+    color:var(--cyan);
+    margin-top:35px;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(
+    display:grid;
+    grid-template-columns:repeat(
         auto-fit,
-        minmax(220px, 1fr)
+        minmax(220px,1fr)
     );
-    gap: 18px;
+    gap:15px;
 }
 
 .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 22px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
 }
 
 .card h3 {
-    color: var(--cyan);
+    color:var(--cyan);
 }
 
 .card p {
-    color: var(--muted);
-    line-height: 1.8;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.status {
+    font-size:13px;
+    color:var(--green);
 }
 
 .panel {
-    max-width: 920px;
-    margin: 30px auto;
-    padding: 25px;
-    background: #071426;
-    border: 1px solid #176b83;
-    border-radius: 18px;
+    background:#09182a;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+    margin-top:25px;
 }
 
 .panel h2 {
-    color: var(--cyan);
-    text-align: center;
+    color:var(--cyan);
+    text-align:center;
 }
 
-input,
-select {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border-radius: 8px;
-    border: 1px solid #31516e;
-    background: #10223a;
-    color: white;
+input,select {
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:1px solid #31516e;
+    border-radius:8px;
+    background:#10223a;
+    color:white;
+    font-size:15px;
 }
 
 input {
-    direction: ltr;
-    text-align: left;
+    direction:ltr;
+    text-align:left;
 }
 
 button {
-    background: #12a994;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 9px;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 5px;
-}
-
-button:hover {
-    background: #0c8979;
+    background:#12a994;
+    border:0;
+    border-radius:9px;
+    padding:13px 20px;
+    margin:5px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
 }
 
 button:disabled {
-    opacity: 0.5;
-    cursor: wait;
+    opacity:.5;
+    cursor:wait;
 }
 
 .result {
-    background: #10223a;
-    border-radius: 10px;
-    padding: 15px;
-    margin-top: 15px;
-    line-height: 2;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
+    background:#10223a;
+    padding:16px;
+    margin-top:15px;
+    border-radius:10px;
+    line-height:2;
+    overflow-wrap:anywhere;
+    white-space:pre-wrap;
 }
 
-.status-online {
-    color: var(--success);
+.green {
+    color:var(--green);
 }
 
-.status-offline {
-    color: var(--danger);
+.red {
+    color:var(--red);
+}
+
+.yellow {
+    color:var(--yellow);
 }
 
 footer {
-    text-align: center;
-    padding: 30px;
-    color: #8195ad;
-    border-top: 1px solid var(--border);
-    margin-top: 40px;
+    text-align:center;
+    padding:30px;
+    margin-top:35px;
+    color:#8195ad;
+    border-top:1px solid var(--border);
 }
 
 @media(max-width:600px) {
+    main {
+        padding:13px;
+    }
 
     .logo {
-        font-size: 23px;
+        font-size:23px;
     }
 
     .hero h1 {
-        font-size: 25px;
+        font-size:24px;
     }
-
-    main {
-        padding: 15px;
-    }
-
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-
-    <div class="logo">
-        BLOCKBEACON AI
-    </div>
-
+    <div class="logo">NEXUS PAY AI</div>
     <div class="subtitle">
-        NEXUS INTELLIGENCE PLATFORM
+        BLOCKBEACON GLOBAL INTELLIGENCE
     </div>
-
 </header>
 
 <main>
@@ -228,237 +220,82 @@ footer {
 <section class="hero">
 
     <div class="badge">
-        ● NEXUS CENTRAL SYSTEM
+        ● NEXUS CORE SYSTEM
     </div>
 
-    <h1>
-        مرحباً بك في BLOCKBEACON AI
-    </h1>
+    <h1>مرحباً بك في العقل المركزي NEXUS</h1>
 
     <p>
-        منصة ذكية لتحليل بيانات البلوك تشين،
-        وفحص عناوين المحافظ الرقمية،
-        وتحليل المعاملات،
-        وتقديم أدوات أمنية متقدمة.
+        منصة عالمية للمدفوعات والتحويلات المالية
+        وتحليل البلوك تشين والأسواق والاستثمارات.
+        نبنيها خطوة بخطوة لتصبح منظومة مالية ذكية.
     </p>
 
-    <button id="goAnalyst">
-        ابدأ التحليل
+    <button id="systemButton">
+        فحص حالة النظام
     </button>
 
 </section>
+
+<h2 class="section-title">
+    الوحدات المركزية
+</h2>
 
 <section class="grid">
 
     <div class="card">
         <h3>🧠 NEXUS CORE</h3>
-        <p>
-            المحرك المركزي لإدارة وتشغيل وحدات المنصة.
-        </p>
+        <p>العقل المركزي لإدارة وحدات المنصة.</p>
+        <div class="status">● الوحدة الأساسية</div>
+    </div>
+
+    <div class="card">
+        <h3>🤖 PROFESSOR AI</h3>
+        <p>محرك الذكاء الاصطناعي والتحليل واتخاذ القرارات.</p>
+        <div class="status">● جاهز للربط</div>
+    </div>
+
+    <div class="card">
+        <h3>💳 NEXUS PAY</h3>
+        <p>إدارة بنية المدفوعات والتحويلات.</p>
+        <div class="status">● قيد التطوير</div>
+    </div>
+
+    <div class="card">
+        <h3>🌍 GLOBAL INTELLIGENCE</h3>
+        <p>تحليل العملات والأسواق والبنوك والأخبار.</p>
+        <div class="status">● قيد التطوير</div>
+    </div>
+
+    <div class="card">
+        <h3>📈 NEXUS WEALTH</h3>
+        <p>إدارة الاستثمارات ونمو رأس المال.</p>
+        <div class="status">● قيد التطوير</div>
+    </div>
+
+    <div class="card">
+        <h3>🔐 SECURITY GUARDIAN</h3>
+        <p>حماية البيانات والمعاملات ومراقبة المخاطر.</p>
+        <div class="status">● الحماية الأساسية</div>
+    </div>
+
+    <div class="card">
+        <h3>💵 OWNER TREASURY</h3>
+        <p>إدارة أرباح المشروع بالدولار وUSDT.</p>
+        <div class="status">● جاهز للتطوير</div>
     </div>
 
     <div class="card">
         <h3>🔍 BLOCKCHAIN ANALYST</h3>
-        <p>
-            تحليل العناوين العامة وبيانات الشبكات.
-        </p>
+        <p>تحليل عناوين المحافظ العامة ومعاملات الشبكات.</p>
+        <div class="status">● Bitcoin API</div>
     </div>
 
-    <div class="card">
-        <h3>🔐 SECURITY ENGINE</h3>
-        <p>
-            حماية البيانات وعدم جمع المفاتيح الخاصة.
-        </p
-<script>
-"use strict";
+</section>
 
-/* ==========================================
-   BLOCKBEACON AI - NEXUS CENTRAL ENGINE
-   VERSION 2.0
-========================================== */
+<section class="panel">
 
-class NexusCore {
+    <h2>🔍 محلل محافظ Bitcoin</h2>
 
-    constructor() {
-
-        this.name = "BLOCKBEACON AI NEXUS";
-        this.version = "2.0.0";
-        this.status = "INITIALIZING";
-
-        this.logs = [];
-
-        this.api = {
-            bitcoin: "https://blockstream.info/api"
-        };
-
-        this.modules = {
-            blockchainAnalyst: true,
-            securityEngine: true,
-            walletRecovery: false,
-            aiOrchestrator: false
-        };
-    }
-
-    log(message, type = "INFO") {
-
-        const entry = {
-            time: new Date().toISOString(),
-            type,
-            message
-        };
-
-        this.logs.push(entry);
-
-        if (this.logs.length > 100) {
-            this.logs.shift();
-        }
-
-        return entry;
-    }
-
-    initialize() {
-
-        this.status = "RUNNING";
-
-        this.log(
-            "NEXUS CORE INITIALIZED",
-            "SUCCESS"
-        );
-
-        return this.getStatus();
-    }
-
-    getStatus() {
-
-        return {
-            platform: this.name,
-            version: this.version,
-            status: this.status,
-            modules: this.modules,
-            activeModules: Object.values(this.modules)
-                .filter(Boolean).length,
-            totalModules: Object.keys(this.modules).length
-        };
-    }
-
-    validateNetwork(network) {
-
-        if (network !== "bitcoin") {
-            throw new Error(
-                "هذه الشبكة لم يتم ربط مصدر بياناتها بعد."
-            );
-        }
-
-        return true;
-    }
-
-    validateAddress(address) {
-
-        const value = address.trim();
-
-        if (!value) {
-            throw new Error("يرجى إدخال عنوان المحفظة.");
-        }
-
-        const validBitcoinAddress =
-            /^(1[a-km-zA-HJ-NP-Z1-9]{25,34}|3[a-km-zA-HJ-NP-Z1-9]{25,34}|bc1[a-z0-9]{11,87})$/i;
-
-        if (!validBitcoinAddress.test(value)) {
-            throw new Error(
-                "صيغة عنوان Bitcoin غير مقبولة."
-            );
-        }
-
-        return value;
-    }
-
-    async fetchJSON(url) {
-
-        const controller = new AbortController();
-
-        const timeout = setTimeout(
-            () => controller.abort(),
-            15000
-        );
-
-        try {
-
-            const response = await fetch(url, {
-                method: "GET",
-                headers: {
-                    "Accept": "application/json"
-                },
-                signal: controller.signal
-            });
-
-            if (!response.ok) {
-                throw new Error(
-                    "خطأ في مصدر البيانات HTTP " +
-                    response.status
-                );
-            }
-
-            return await response.json();
-
-        } catch (error) {
-
-            if (error.name === "AbortError") {
-                throw new Error(
-                    "انتهت مهلة الاتصال بمصدر البيانات."
-                );
-            }
-
-            throw error;
-
-        } finally {
-
-            clearTimeout(timeout);
-
-        }
-    }
-
-    async analyzeAddress(address, network) {
-
-        this.validateNetwork(network);
-
-        const cleanAddress =
-            this.validateAddress(address);
-
-        this.log(
-            "BITCOIN ANALYSIS STARTED"
-        );
-
-        const encodedAddress =
-            encodeURIComponent(cleanAddress);
-
-        const api = this.api.bitcoin;
-
-        const data = await this.fetchJSON(
-            api + "/address/" + encodedAddress
-        );
-
-        const confirmed = data.chain_stats || {};
-        const pending = data.mempool_stats || {};
-
-        const confirmedBalance =
-            Number(confirmed.funded_txo_sum || 0) -
-            Number(confirmed.spent_txo_sum || 0);
-
-        const pendingBalance =
-            Number(pending.funded_txo_sum || 0) -
-            Number(pending.spent_txo_sum || 0);
-
-        const transactions = await this.fetchJSON(
-            api + "/address/" +
-            encodedAddress + "/txs"
-        );
-
-        const result = {
-
-            success: true,
-
-            network: "Bitcoin",
-
-            address: cleanAddress,
-
-            confirmedBalance:
+    <p>
+        أدخل عنوان Bitcoin عاماً لفحص بياناته
